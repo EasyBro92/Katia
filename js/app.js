@@ -13,7 +13,7 @@
   const state = {
     lang: known ? saved : 'ru',
     screen: known ? 'home' : 'lang',
-    menu: false, sel: [], focus: null, filter: 'all',
+    menu: false, sheet: null, sel: [], focus: null, filter: 'all',
     day: null, time: null, name: '', phone: '', booked: null
   };
 
@@ -60,34 +60,63 @@
   // Fotos ya cargadas en esta visita (evita parpadeos al repintar)
   const loaded = new Set();
 
+  // Instalación: Android permite abrir el aviso del sistema; en iPhone solo se pueden explicar los pasos
+  let installEvent = null;
+  let installed = Boolean((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
+
+  const photoOf = id => {
+    const entry = PHOTOS[id];
+    return typeof entry === 'string' ? { src: entry } : entry;
+  };
+  // Foto encima de un dibujo: si no carga, queda el dibujo
+  function picture(id, drawing, extra = '') {
+    const photo = photoOf(id);
+    const img = photo ? `<img src="${photo.src}" alt="" style="object-position:${photo.pos || '50% 50%'}">` : '';
+    const note = photo && photo.stock ? `<small>${t().stockNote}</small>` : '';
+    return `<span class="pic${extra}${photo && loaded.has(photo.src) ? ' ok' : ''}">${drawing}${img}${note}</span>`;
+  }
+
+  const hero = content => `<div class="hero">
+    ${picture('portada', `<svg aria-hidden="true" viewBox="0 0 160 180">
+      <path d="${WAVE}" fill="#E7A1B8"/>
+      <path d="M62 42C48 80 62 110 46 160M80 30C70 80 92 120 78 168M100 44C116 80 98 120 116 160" fill="none" stroke="#F8D6E1" stroke-width="4" stroke-linecap="round"/>
+    </svg>`)}
+    <div class="hero-body">${content}</div>
+  </div>`;
+
+  const installCard = () => installed ? '' : `<div class="install">
+    <strong>${t().install}</strong><div class="small">${t().installSub}</div>
+    <div class="install-btns">
+      <button ${btn('install', 'android')}>Android</button>
+      <button ${btn('install', 'ios')}>iPhone / iPad</button>
+    </div>
+  </div>`;
+
+  const installSheet = () => !state.sheet ? '' : `<div class="veil" data-action="closeSheet"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <h2 id="sheet-title">${t().install} · ${state.sheet === 'ios' ? 'iPhone / iPad' : 'Android'}</h2>
+      <ol>${(state.sheet === 'ios' ? t().iosSteps : t().androidSteps).map(step => `<li>${step}</li>`).join('')}</ol>
+      <button class="primary wide" ${btn('closeSheet', '')}>${t().close}</button>
+    </div>`;
+
   function lookCard(look, i) {
     const [, , back, tip, c1, c2, lines, bg] = look;
     const label = LS[i] ? price(LS[i]) : t().from + ' ' + LF[i] + ' €';
-    const entry = PHOTOS[LOOK_IDS[i]];
-    const photo = typeof entry === 'string' ? { src: entry } : entry;
-    const img = photo ? `<img src="${photo.src}" alt="" style="object-position:${photo.pos || '50% 50%'}">` : '';
-    const note = photo && photo.stock ? `<small>${t().stockNote}</small>` : '';
     const drawing = `<svg aria-hidden="true" viewBox="0 0 160 180" style="background:${bg}">
         <path d="M20 180C25 140 55 128 80 128C105 128 135 140 140 180Z" fill="#3A1645"/><rect x="70" y="92" width="20" height="44" fill="#E8B89A"/>
         <path d="${back}" fill="${c1}"/><path d="${tip}" fill="${c2}"/>
         <path d="${lines}" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
       </svg>`;
     return `<button class="look" ${btn('look', i)}>
-      <span class="pic${photo && loaded.has(photo.src) ? ' ok' : ''}">${drawing}${img}${note}</span>
+      ${picture(LOOK_IDS[i], drawing)}
       <span class="name">${t().k[i]}</span><span class="price">${label}</span>
     </button>`;
   }
 
   const screens = {
     home: () => `
-      <div class="hero">
-        <svg aria-hidden="true" viewBox="0 0 160 180">
-          <path d="${WAVE}" fill="#E7A1B8"/>
-          <path d="M62 42C48 80 62 110 46 160M80 30C70 80 92 120 78 168M100 44C116 80 98 120 116 160" fill="none" stroke="#F8D6E1" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <h1>${t().hero}</h1><p>${t().sub}</p>
-        <button ${btn('go', 'services')}>${t().book}</button>
-      </div>
+      ${hero(`<h1>${t().hero}</h1><p>${t().sub}</p><button ${btn('go', 'services')}>${t().book}</button>`)}
+      ${installCard()}
       <div class="row-head"><h2>${t().popular}</h2><button class="link" ${btn('go', 'catalog')}>${t().all}</button></div>
       <div class="scroll-row">${LK.slice(0, 4).map(lookCard).join('')}</div>
       <div class="info"><strong>${t().where}</strong><div>${t().addr}</div><div>${t().hrs}</div></div>`,
@@ -157,11 +186,14 @@
   ];
 
   function langScreen() {
-    return `<div class="lang-screen"><div class="lang-box">
-      <div class="brand">${SALON}</div>
-      <h1>Выберите язык</h1><p>Elige idioma · Choose language · Tria l’idioma</p>
-      <div class="lang-list">${LANGS.map(l => `<button class="lang-big" ${btn('enter', l, `lang="${l}"`)}>${flag(l, 42, 28)}<span>${FLAGS[l][0]}</span></button>`).join('')}</div>
-    </div></div>`;
+    return `<div class="lang-screen">
+      <header class="hdr"><div class="brand">${SALON}</div></header>
+      <main>
+        ${hero('<h1>Выберите язык</h1><p>Elige idioma · Choose language · Tria l’idioma</p>')}
+        <div class="lang-list">${LANGS.map(l => `<button class="lang-big" ${btn('enter', l, `lang="${l}"`)}>${flag(l, 36, 24)}<span>${FLAGS[l][0]}</span>
+          <svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2l4 4-4 4"/></svg></button>`).join('')}</div>
+      </main>
+    </div>`;
   }
 
   function appScreen() {
@@ -176,7 +208,8 @@
       <main>${screens[state.screen]()}</main>
       ${showBar ? `<div class="bar"><div><span class="small">${state.screen === 'date' ? when(state.day, state.time) : t().chosen + ': ' + state.sel.length}</span><strong>${total(state.sel)}</strong></div>
         <button class="primary" ${btn('next', '')}>${t().next}</button></div>` : ''}
-      <nav>${NAV.map(([screen, label, path, active]) => `<button ${btn('go', screen, active.includes(state.screen) ? 'aria-current="page"' : '', 'nav:' + screen)}>${icon(path)}<span>${t()[label]}</span></button>`).join('')}</nav>`;
+      <nav>${NAV.map(([screen, label, path, active]) => `<button ${btn('go', screen, active.includes(state.screen) ? 'aria-current="page"' : '', 'nav:' + screen)}>${icon(path)}<span>${t()[label]}</span></button>`).join('')}</nav>
+      ${installSheet()}`;
   }
 
   let shown = null;
@@ -214,7 +247,16 @@
     service: v => { state.sel = state.sel.includes(v) ? state.sel.filter(x => x !== v) : [...state.sel, v]; },
     day: v => { state.day = v; },
     time: v => { state.time = v; },
-    next: () => { state.screen = state.screen === 'services' ? 'date' : 'confirm'; }
+    next: () => { state.screen = state.screen === 'services' ? 'date' : 'confirm'; },
+    install: platform => {
+      if (platform === 'android' && installEvent) {
+        installEvent.prompt(); // aviso de instalación del propio teléfono (solo se puede usar una vez)
+        installEvent = null;
+        return;
+      }
+      state.sheet = platform;
+    },
+    closeSheet: () => { state.sheet = null; }
   };
 
   // Si la foto carga, tapa el dibujo; si falla, se queda el dibujo
@@ -234,9 +276,21 @@
       return;
     }
     if (el.dataset.action !== 'menu') state.menu = false;
+    const before = state.sheet;
     actions[el.dataset.action](el.dataset.value);
     render();
+    // El foco entra en el panel al abrirlo y vuelve a su botón al cerrarlo
+    if (state.sheet) root.querySelector('.sheet button').focus();
+    else if (before) { const back = root.querySelector(`[data-key="install:${before}"]`); if (back) back.focus({ preventScroll: true }); }
   });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && state.sheet) { state.sheet = null; render(); }
+  });
+
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installEvent = event; });
+  window.addEventListener('appinstalled', () => { installed = true; installEvent = null; state.sheet = null; render(); });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
   root.addEventListener('input', event => {
     if (event.target.name === 'name' || event.target.name === 'phone') state[event.target.name] = event.target.value;

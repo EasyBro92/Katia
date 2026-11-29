@@ -8,6 +8,10 @@ Idiomas: **ruso (principal)**, español, inglés y catalán. Se elige al entrar,
 
 Descarga el repositorio y abre `index.html` en el navegador. No hace falta instalar nada. La tipografía se carga de Google Fonts.
 
+## Instalarla en el móvil
+
+La portada tiene un botón para **Android** y otro para **iPhone / iPad**. En Android se abre el aviso de instalación del teléfono cuando el navegador lo permite; si no, y siempre en iPhone, se muestran los pasos. Funciona desde la dirección publicada (https), no abriendo el archivo.
+
 ## Qué hay en cada carpeta
 
 | Ruta | Contenido |
@@ -16,6 +20,7 @@ Descarga el repositorio y abre `index.html` en el navegador. No hace falta insta
 | `css/styles.css` | Colores y diseño |
 | `js/data.js` | Nombre del salón, precios, traducciones, horarios, peinados y banderas |
 | `js/app.js` | Pantallas y funcionamiento |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Lo necesario para instalarla como app |
 | `docs/lista-de-precios.md` | La lista original en ruso con su traducción |
 | `diseno/` | Archivos del boceto visual (solo se ven en el lienzo de diseño de Claude, no abriéndolos directamente) |
 
