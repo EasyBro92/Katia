@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>App de reservas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#A3195B}a:hover{color:#7A1043}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; background: #FBF8FC; color: #2A1A2E; font-family: Manrope, system-ui, sans-serif; overflow: hidden">
+
+<sc-if value="{{ isLang }}" hint-placeholder-val="{{ false }}">
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 32px 24px; background: #3A1645; color: #FFFFFF">
+    <div style="font-size: 22px; font-weight: 800; letter-spacing: 0.04em; text-align: center">TU SALÓN</div>
+    <h1 style="margin: 36px 0 6px; font-size: 26px; text-align: center">Выберите язык</h1>
+    <p style="margin: 0 0 28px; font-size: 14px; color: #E9D8EE; text-align: center">Elige idioma · Choose language · Tria l’idioma</p>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <sc-for list="{{ langs }}" as="l" hint-placeholder-count="4">
+        <button type="button" onClick="{{ l.enter }}" style="display: flex; align-items: center; gap: 16px; height: 68px; padding: 0 20px; border: 0; border-radius: 20px; background: #FFFFFF; color: #2A1A2E; font-size: 19px; font-weight: 800; text-align: left">
+          <svg aria-hidden="true" viewBox="0 0 30 20" style="width: 42px; height: 28px; flex: none; border-radius: 4px; box-shadow: 0 0 0 1px #CCCCCC">
+            <path d="{{ l.d1 }}" stroke="{{ l.s1 }}" stroke-width="{{ l.w1 }}" fill="none"></path><path d="{{ l.d2 }}" stroke="{{ l.s2 }}" stroke-width="{{ l.w2 }}" fill="none"></path><path d="{{ l.d3 }}" stroke="{{ l.s3 }}" stroke-width="{{ l.w3 }}" fill="none"></path><path d="{{ l.d4 }}" stroke="{{ l.s4 }}" stroke-width="{{ l.w4 }}" fill="none"></path><path d="{{ l.d5 }}" stroke="{{ l.s5 }}" stroke-width="{{ l.w5 }}" fill="none"></path>
+          </svg>
+          <span>{{ l.label }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<header style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; gap: 8px">
+  <div style="font-size: 18px; font-weight: 800; letter-spacing: 0.04em">TU SALÓN</div>
+  <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menu }}" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: #EFE4F3; color: #3A1645; font-size: 13px; font-weight: 800">
+    <svg aria-hidden="true" viewBox="0 0 30 20" style="width: 27px; height: 18px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px #CCCCCC">
+      <path d="{{ cur.d1 }}" stroke="{{ cur.s1 }}" stroke-width="{{ cur.w1 }}" fill="none"></path><path d="{{ cur.d2 }}" stroke="{{ cur.s2 }}" stroke-width="{{ cur.w2 }}" fill="none"></path><path d="{{ cur.d3 }}" stroke="{{ cur.s3 }}" stroke-width="{{ cur.w3 }}" fill="none"></path><path d="{{ cur.d4 }}" stroke="{{ cur.s4 }}" stroke-width="{{ cur.w4 }}" fill="none"></path><path d="{{ cur.d5 }}" stroke="{{ cur.s5 }}" stroke-width="{{ cur.w5 }}" fill="none"></path>
+    </svg>
+    <span>{{ cur.label }}</span>
+    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"></path></svg>
+  </button>
+</header>
+</sc-if>
+
+<sc-if value="{{ menu }}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; top: 62px; right: 16px; width: 200px; z-index: 5; padding: 6px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 12px 32px rgba(42,26,46,0.28); display: flex; flex-direction: column; gap: 4px">
+    <sc-for list="{{ langs }}" as="l" hint-placeholder-count="4">
+      <button type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: {{ l.bg }}; color: #2A1A2E; font-size: 15px; font-weight: 700; text-align: left">
+        <svg aria-hidden="true" viewBox="0 0 30 20" style="width: 30px; height: 20px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px #CCCCCC">
+          <path d="{{ l.d1 }}" stroke="{{ l.s1 }}" stroke-width="{{ l.w1 }}" fill="none"></path><path d="{{ l.d2 }}" stroke="{{ l.s2 }}" stroke-width="{{ l.w2 }}" fill="none"></path><path d="{{ l.d3 }}" stroke="{{ l.s3 }}" stroke-width="{{ l.w3 }}" fill="none"></path><path d="{{ l.d4 }}" stroke="{{ l.s4 }}" stroke-width="{{ l.w4 }}" fill="none"></path><path d="{{ l.d5 }}" stroke="{{ l.s5 }}" stroke-width="{{ l.w5 }}" fill="none"></path>
+        </svg>
+        <span>{{ l.label }}</span>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+
+<main ref="{{ mainRef }}" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 24px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div style="position: relative; background: #3A1645; color: #FFFFFF; border-radius: 28px; padding: 24px; min-height: 250px; box-sizing: border-box; overflow: hidden">
+    <svg aria-hidden="true" viewBox="0 0 160 180" style="position: absolute; right: -22px; bottom: 0; width: 170px; height: 192px">
+      <path d="M80 24C46 24 36 52 38 80C40 96 24 106 32 122C40 138 22 148 34 166C44 176 62 168 72 174C80 178 92 168 100 174C112 178 132 172 128 160C122 146 142 136 128 120C118 106 130 94 122 80C124 52 114 24 80 24Z" fill="#E7A1B8"></path>
+      <path d="M62 42C48 80 62 110 46 160M80 30C70 80 92 120 78 168M100 44C116 80 98 120 116 160" fill="none" stroke="#F8D6E1" stroke-width="4" stroke-linecap="round"></path>
+    </svg>
+    <h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 800; max-width: 220px">{{ t.hero }}</h1>
+    <p style="margin: 10px 0 18px; font-size: 14px; max-width: 190px; color: #E9D8EE">{{ t.sub }}</p>
+    <button type="button" onClick="{{ goServices }}" style="position: relative; height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: #FFFFFF; color: #3A1645; font-size: 15px; font-weight: 800">{{ t.book }}</button>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px">
+    <h2 style="margin: 0; font-size: 18px">{{ t.popular }}</h2>
+    <button type="button" onClick="{{ goCatalog }}" style="height: 44px; border: 0; background: transparent; color: #A3195B; font-weight: 800; font-size: 13px">{{ t.all }}</button>
+  </div>
+  <div style="display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px">
+    <sc-for list="{{ popular }}" as="k" hint-placeholder-count="3">
+      <button type="button" onClick="{{ k.pick }}" style="flex: 0 0 148px; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #FFFFFF; text-align: left; color: #2A1A2E">
+        <svg aria-hidden="true" viewBox="0 0 160 180" style="display: block; width: 148px; height: 166px; background: {{ k.bg }}">
+          <path d="M20 180C25 140 55 128 80 128C105 128 135 140 140 180Z" fill="#3A1645"></path><rect x="70" y="92" width="20" height="44" fill="#E8B89A"></rect>
+          <path d="{{ k.back }}" fill="{{ k.c1 }}"></path><path d="{{ k.tip }}" fill="{{ k.c2 }}"></path>
+          <path d="{{ k.lines }}" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+        <div style="padding: 10px 12px 12px"><div style="font-size: 14px; font-weight: 800">{{ k.title }}</div><div style="font-size: 13px; color: #A3195B; font-weight: 700">{{ k.price }}</div></div>
+      </button>
+    </sc-for>
+  </div>
+  <div style="margin-top: 18px; padding: 16px; border-radius: 20px; background: #EFE4F3; font-size: 13px; line-height: 1.7">
+    <div style="font-weight: 800">{{ t.where }}</div>
+    <div>{{ t.addr }}</div>
+    <div>{{ t.hrs }}</div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isCatalog }}" hint-placeholder-val="{{ false }}">
+  <h1 style="margin: 4px 0 12px; font-size: 24px">{{ t.catalogTitle }}</h1>
+  <div style="display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px">
+    <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
+      <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="flex: 0 0 auto; height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #D9C6E0; background: {{ f.bg }}; color: {{ f.fg }}; font-weight: 700; font-size: 13px">{{ f.label }}</button>
+    </sc-for>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <sc-for list="{{ looks }}" as="k" hint-placeholder-count="4">
+      <button type="button" onClick="{{ k.pick }}" style="padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: #FFFFFF; text-align: left; color: #2A1A2E">
+        <svg aria-hidden="true" viewBox="0 0 160 180" style="display: block; width: 100%; height: 190px; background: {{ k.bg }}">
+          <path d="M20 180C25 140 55 128 80 128C105 128 135 140 140 180Z" fill="#3A1645"></path><rect x="70" y="92" width="20" height="44" fill="#E8B89A"></rect>
+          <path d="{{ k.back }}" fill="{{ k.c1 }}"></path><path d="{{ k.tip }}" fill="{{ k.c2 }}"></path>
+          <path d="{{ k.lines }}" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"></path>
+        </svg>
+        <div style="padding: 10px 12px 12px"><div style="font-size: 14px; font-weight: 800">{{ k.title }}</div><div style="font-size: 13px; color: #A3195B; font-weight: 700">{{ k.price }}</div></div>
+      </button>
+    </sc-for>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <h1 style="margin: 4px 0 4px; font-size: 24px">{{ t.servicesTitle }}</h1>
+  <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+    <h2 style="margin: 18px 0 2px; font-size: 16px">{{ g.title }}</h2>
+    <div style="font-size: 12px; color: #6B5A70; margin-bottom: 6px">{{ g.note }}</div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{ g.items }}" as="s" hint-placeholder-count="2">
+        <button type="button" onClick="{{ s.pick }}" aria-pressed="{{ s.on }}" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 10px 14px; border-radius: 16px; border: 2px solid {{ s.border }}; background: {{ s.bg }}; text-align: left; color: #2A1A2E">
+          <span style="font-size: 14px; font-weight: 700">{{ s.title }}</span>
+          <span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><span style="font-size: 14px; font-weight: 800">{{ s.price }}</span><span style="width: 26px; height: 26px; border-radius: 13px; background: {{ s.dot }}; color: {{ s.dotFg }}; display: flex; align-items: center; justify-content: center; font-weight: 800">{{ s.mark }}</span></span>
+        </button>
+      </sc-for>
+    </div>
+  </sc-for>
+</sc-if>
+
+<sc-if value="{{ isDate }}" hint-placeholder-val="{{ false }}">
+  <h1 style="margin: 4px 0 14px; font-size: 24px">{{ t.dateTitle }}</h1>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ days }}" as="d" hint-placeholder-count="6">
+      <button type="button" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="height: 84px; border-radius: 18px; border: 1px solid #D9C6E0; background: {{ d.bg }}; color: {{ d.fg }}; display: flex; flex-direction: column; align-items: center; justify-content: center">
+        <span style="font-size: 12px; font-weight: 700">{{ d.week }}</span><span style="font-size: 24px; font-weight: 800">{{ d.num }}</span><span style="font-size: 11px">{{ d.month }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <h2 style="margin: 24px 0 10px; font-size: 16px">{{ t.hour }}</h2>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ slots }}" as="h" hint-placeholder-count="6">
+      <button type="button" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}" style="height: 48px; border-radius: 14px; border: 1px solid #D9C6E0; background: {{ h.bg }}; color: {{ h.fg }}; font-size: 15px; font-weight: 800">{{ h.label }}</button>
+    </sc-for>
+  </div>
+  <p style="font-size: 12px; color: #6B5A70">{{ t.example }}</p>
+</sc-if>
+
+<sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+  <h1 style="margin: 4px 0 14px; font-size: 24px">{{ t.confirmTitle }}</h1>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 16px">
+    <sc-for list="{{ summary }}" as="r" hint-placeholder-count="1">
+      <div style="display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; font-size: 14px"><span>{{ r.title }}</span><strong style="white-space: nowrap">{{ r.price }}</strong></div>
+    </sc-for>
+    <div style="border-top: 1px dashed #D9C6E0; margin-top: 8px; padding-top: 10px; display: flex; justify-content: space-between; font-size: 17px; font-weight: 800"><span>{{ t.total }}</span><span>{{ total }}</span></div>
+    <div style="margin-top: 8px; font-size: 14px; color: #A3195B; font-weight: 800">{{ when }}</div>
+  </div>
+  <label for="nm" style="display: block; margin: 18px 0 6px; font-size: 13px; font-weight: 800">{{ t.name }}</label>
+  <input id="nm" type="text" value="{{ name }}" onChange="{{ onName }}" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 14px; border: 1px solid #BBA3C4; padding: 0 14px; font-size: 16px; font-family: inherit">
+  <label for="ph" style="display: block; margin: 14px 0 6px; font-size: 13px; font-weight: 800">{{ t.phone }}</label>
+  <input id="ph" type="tel" value="{{ phone }}" onChange="{{ onPhone }}" style="width: 100%; box-sizing: border-box; height: 50px; border-radius: 14px; border: 1px solid #BBA3C4; padding: 0 14px; font-size: 16px; font-family: inherit">
+  <button type="button" onClick="{{ confirm }}" style="margin-top: 20px; width: 100%; height: 54px; border: 0; border-radius: 27px; background: #A3195B; color: #FFFFFF; font-size: 16px; font-weight: 800">{{ t.confirmBtn }}</button>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+  <div style="text-align: center; padding-top: 60px">
+    <svg aria-hidden="true" viewBox="0 0 80 80" style="width: 96px; height: 96px"><circle cx="40" cy="40" r="38" fill="#A3195B"></circle><path d="M24 42L35 53L57 29" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    <h1 style="font-size: 26px">{{ t.done }}</h1>
+    <p style="font-size: 16px; font-weight: 800; color: #A3195B">{{ when }}</p>
+    <p style="font-size: 14px">{{ total }}</p>
+    <p style="font-size: 12px; color: #6B5A70">{{ t.demo }}</p>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isMine }}" hint-placeholder-val="{{ false }}">
+  <h1 style="margin: 4px 0 14px; font-size: 24px">{{ t.mine }}</h1>
+  <div style="background: #FFFFFF; border-radius: 20px; padding: 18px; font-size: 14px; line-height: 1.8">
+    <div style="font-weight: 800">{{ mineTitle }}</div><div>{{ mineDetail }}</div>
+  </div>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ showBar }}" hint-placeholder-val="{{ false }}">
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; background: #FFFFFF; border-top: 1px solid #E6DAEA">
+    <div><div style="font-size: 12px; color: #6B5A70">{{ barSmall }}</div><div style="font-size: 18px; font-weight: 800">{{ total }}</div></div>
+    <button type="button" onClick="{{ next }}" style="height: 48px; padding: 0 26px; border: 0; border-radius: 24px; background: #A3195B; color: #FFFFFF; font-size: 15px; font-weight: 800">{{ t.next }}</button>
+  </div>
+</sc-if>
+
+<sc-if value="{{ isApp }}" hint-placeholder-val="{{ true }}">
+<nav style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 1px solid #E6DAEA; padding: 6px 4px 10px">
+  <button type="button" onClick="{{ goHome }}" style="height: 52px; border: 0; background: transparent; color: {{ cHome }}; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11L12 3l9 8M5 10v11h14V10"></path></svg><span>{{ t.navHome }}</span></button>
+  <button type="button" onClick="{{ goCatalog }}" style="height: 52px; border: 0; background: transparent; color: {{ cCatalog }}; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg><span>{{ t.navCatalog }}</span></button>
+  <button type="button" onClick="{{ goServices }}" style="height: 52px; border: 0; background: transparent; color: {{ cServices }}; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M8.5 8L20 19M8.5 16L20 5"></path></svg><span>{{ t.navServices }}</span></button>
+  <button type="button" onClick="{{ goMine }}" style="height: 52px; border: 0; background: transparent; color: {{ cMine }}; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"></path></svg><span>{{ t.mine }}</span></button>
+</nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","options":["lang","home","catalog","services","date","confirm"],"default":"home"},"$preview":{"width":390,"height":844}}'>
+const T = {
+ es: { total:'Total', addr:'[Tu dirección] · [Tu teléfono / WhatsApp]', hrs:'[Tu horario]', hero:'Tu pelo, a tu manera', sub:'Elige tu look y reserva en un minuto', book:'Reservar cita', popular:'Looks populares', all:'Ver todos', where:'Dónde estamos', catalogTitle:'¿Qué quieres hacerte?', servicesTitle:'Servicios y precios', dateTitle:'Elige día y hora', hour:'Horas libres', example:'Horarios de ejemplo', confirmTitle:'Confirma tu cita', name:'Tu nombre', phone:'Tu teléfono', confirmBtn:'Confirmar reserva', done:'¡Cita reservada!', demo:'Es un boceto: todavía no se envía nada.', mine:'Mis citas', none:'Todavía no tienes citas', next:'Continuar', chosen:'Elegidos', from:'desde', navHome:'Inicio', navCatalog:'Catálogo', navServices:'Servicios', f:['Todos','Corte','Color','Peinado y forma'],
+  g:{style:'Peinado',cut:'Corte',color:'Color',perm:'Permanente',high:'Mechas y balayage',treat:'Tratamientos'}, gn:{color:'Raíces y todo el cabello incluyen peinado',high:'Mechas o balayage incluyen matiz'},
+  s:{'st-s':'Pelo corto','st-m':'Media melena','st-l':'Largo o con extensiones','st-p':'Peinado + plancha','cut-w':'Corte mujer','cut-m':'Corte hombre','col-r':'Tinte de raíces','col-all':'Tinte completo','col-cut':'Tinte + corte','perm':'Permanente','hl-s':'Mechas, pelo corto','hl-m':'Mechas, media melena','hl-l':'Mechas, pelo largo','air':'AirTouch','ker':'Queratina'},
+  k:['Corte bob','Ondas suaves','Balayage','Rubio AirTouch','Color intenso','Rizos','Liso queratina','Corte hombre'] },
+ ru: { total:'Итого', addr:'[Ваш адрес] · [Телефон / WhatsApp]', hrs:'[Часы работы]', hero:'Ваши волосы — ваш стиль', sub:'Выберите образ и запишитесь за минуту', book:'Записаться', popular:'Популярные образы', all:'Все', where:'Где мы', catalogTitle:'Что хотите сделать?', servicesTitle:'Услуги и цены', dateTitle:'Выберите день и время', hour:'Свободное время', example:'Время указано для примера', confirmTitle:'Подтвердите запись', name:'Ваше имя', phone:'Ваш телефон', confirmBtn:'Подтвердить', done:'Вы записаны!', demo:'Это макет: ничего не отправляется.', mine:'Мои записи', none:'У вас пока нет записей', next:'Далее', chosen:'Выбрано', from:'от', navHome:'Главная', navCatalog:'Образы', navServices:'Услуги', f:['Все','Стрижка','Цвет','Укладка и форма'],
+  g:{style:'Укладка',cut:'Стрижка',color:'Окрашивание',perm:'Химия',high:'Мелирование и балаяж',treat:'Уход'}, gn:{color:'Корни и все волосы — с укладкой',high:'Мелирование или балаяж с тонированием'},
+  s:{'st-s':'Короткие волосы','st-m':'Средняя длина','st-l':'Длинные или нарощенные','st-p':'Укладка + утюжок','cut-w':'Женская стрижка','cut-m':'Мужская стрижка','col-r':'Покраска корней','col-all':'Покраска всех волос','col-cut':'Покраска + стрижка','perm':'Химическая завивка','hl-s':'Мелирование, короткие','hl-m':'Мелирование, средние','hl-l':'Мелирование, длинные','air':'AirTouch','ker':'Кератин'},
+  k:['Боб','Мягкие волны','Балаяж','Блонд AirTouch','Яркий цвет','Кудри','Гладкость кератин','Мужская стрижка'] },
+ en: { total:'Total', addr:'[Your address] · [Phone / WhatsApp]', hrs:'[Opening hours]', hero:'Your hair, your way', sub:'Pick your look and book in a minute', book:'Book now', popular:'Popular looks', all:'See all', where:'Find us', catalogTitle:'What would you like?', servicesTitle:'Services and prices', dateTitle:'Choose day and time', hour:'Free times', example:'Sample opening times', confirmTitle:'Confirm your booking', name:'Your name', phone:'Your phone', confirmBtn:'Confirm booking', done:'You are booked!', demo:'This is a mock-up: nothing is sent yet.', mine:'My bookings', none:'No bookings yet', next:'Continue', chosen:'Selected', from:'from', navHome:'Home', navCatalog:'Looks', navServices:'Services', f:['All','Cut','Colour','Style and shape'],
+  g:{style:'Styling',cut:'Haircut',color:'Colour',perm:'Perm',high:'Highlights and balayage',treat:'Treatments'}, gn:{color:'Roots and full colour include styling',high:'Highlights or balayage include toner'},
+  s:{'st-s':'Short hair','st-m':'Medium length','st-l':'Long or extensions','st-p':'Styling + straighteners','cut-w':'Women’s cut','cut-m':'Men’s cut','col-r':'Root colour','col-all':'Full colour','col-cut':'Colour + cut','perm':'Perm','hl-s':'Highlights, short','hl-m':'Highlights, medium','hl-l':'Highlights, long','air':'AirTouch','ker':'Keratin'},
+  k:['Bob cut','Soft waves','Balayage','AirTouch blonde','Bold colour','Curls','Keratin sleek','Men’s cut'] },
+ ca: { total:'Total', addr:'[La teva adreça] · [Telèfon / WhatsApp]', hrs:'[El teu horari]', hero:'Els teus cabells, a la teva manera', sub:'Tria el teu look i reserva en un minut', book:'Reservar cita', popular:'Looks populars', all:'Veure’ls tots', where:'On som', catalogTitle:'Què et vols fer?', servicesTitle:'Serveis i preus', dateTitle:'Tria dia i hora', hour:'Hores lliures', example:'Horaris d’exemple', confirmTitle:'Confirma la teva cita', name:'El teu nom', phone:'El teu telèfon', confirmBtn:'Confirmar reserva', done:'Cita reservada!', demo:'És un esbós: encara no s’envia res.', mine:'Les meves cites', none:'Encara no tens cites', next:'Continuar', chosen:'Triats', from:'des de', navHome:'Inici', navCatalog:'Catàleg', navServices:'Serveis', f:['Tots','Tall','Color','Pentinat i forma'],
+  g:{style:'Pentinat',cut:'Tall',color:'Color',perm:'Permanent',high:'Metxes i balayage',treat:'Tractaments'}, gn:{color:'Arrels i tot el cabell inclouen pentinat',high:'Metxes o balayage inclouen matís'},
+  s:{'st-s':'Cabell curt','st-m':'Mitja melena','st-l':'Llarg o amb extensions','st-p':'Pentinat + planxa','cut-w':'Tall dona','cut-m':'Tall home','col-r':'Tint d’arrels','col-all':'Tint complet','col-cut':'Tint + tall','perm':'Permanent','hl-s':'Metxes, cabell curt','hl-m':'Metxes, mitja melena','hl-l':'Metxes, cabell llarg','air':'AirTouch','ker':'Queratina'},
+  k:['Tall bob','Ones suaus','Balayage','Ros AirTouch','Color intens','Rínxols','Llis queratina','Tall home'] }
+};
+const SV = [
+ ['style',[['st-s',10,10],['st-m',15,15],['st-l',20,20],['st-p',30,30]]],
+ ['cut',[['cut-w',30,30],['cut-m',15,15]]],
+ ['color',[['col-r',30,30],['col-all',40,40],['col-cut',50,50]]],
+ ['perm',[['perm',50,50,true]]],
+ ['high',[['hl-s',50,50],['hl-m',60,70],['hl-l',80,80,true],['air',100,100,true]]],
+ ['treat',[['ker',100,100,true]]]
+];
+const BOB='M80 26C46 26 34 54 34 84L32 118C48 128 112 128 128 118L126 84C126 54 114 26 80 26Z';
+const LONG='M80 24C46 24 36 52 36 86L30 172C50 178 110 178 130 172L124 86C124 52 114 24 80 24Z';
+const WAVE='M80 24C46 24 36 52 38 80C40 96 24 106 32 122C40 138 22 148 34 166C44 176 62 168 72 174C80 178 92 168 100 174C112 178 132 172 128 160C122 146 142 136 128 120C118 106 130 94 122 80C124 52 114 24 80 24Z';
+const TIPW='M33 118C50 100 62 132 80 112C96 96 112 126 128 112C142 136 122 146 128 160C132 172 112 178 100 174C92 168 80 178 72 174C62 168 44 176 34 166C22 148 40 138 33 118Z';
+const TIPL='M33 124L48 108L62 130L80 106L98 130L112 108L127 124L130 172C110 178 50 178 30 172Z';
+const CURL='M80 22c12-6 24 2 26 8c12 0 20 10 18 20c10 6 14 18 6 28c8 8 8 20-2 28c4 12-6 22-18 20c-4 12-20 14-30 6c-10 8-26 6-30-6c-12 2-22-8-18-20c-10-8-10-20-2-28c-8-10-4-22 6-28c-2-10 6-20 18-20c2-6 14-14 26-8z';
+const MEN='M80 34C56 34 46 52 48 74C49 88 56 102 66 108L94 108C104 102 111 88 112 74C114 52 104 34 80 34Z';
+const LL='M64 42C50 80 56 120 48 164M80 30L80 168M96 42C110 80 104 120 112 164';
+const LK=[
+ ['cut','cut-w',BOB,'M0 0','#3B2418','#3B2418','M64 42C50 70 52 90 48 114M80 32L80 118M96 42C110 70 108 90 112 114','#F6DDE6'],
+ ['style','st-l',WAVE,'M0 0','#6B3E26','#6B3E26','M62 42C48 80 62 110 46 160M80 30C70 80 92 120 78 168M100 44C116 80 98 120 116 160','#E8DDF3'],
+ ['color','hl-m',WAVE,TIPW,'#4A2E1F','#D9A86C',LL,'#FBE6D4'],
+ ['color','air',LONG,TIPL,'#9A7658','#F1DDB0',LL,'#DDE9F2'],
+ ['color','col-all',LONG,'M0 0','#9B2F2A','#9B2F2A',LL,'#F9DAD6'],
+ ['style','perm',CURL,'M0 0','#5A3522','#5A3522','M60 50c14 4 4 18 16 22M100 48c-14 6-2 18-14 26M54 86c14 2 8 16 20 18M104 86c-14 2-8 16-20 18','#E2EFDF'],
+ ['style','ker',LONG,'M0 0','#231719','#231719',LL,'#EDE6DF'],
+ ['cut','cut-m',MEN,'M0 0','#33241C','#33241C','M66 46C74 40 90 40 98 48M60 60C72 52 92 52 102 62','#DDE6EA']
+];
+const FK=['all','cut','color','style'];
+const LG=['cut','style','high','high','color','perm','treat','cut'];
+const LS=['cut-w','','','air','col-all','perm','ker','cut-m'];
+const LF={1:10,2:50};
+const W={es:['lun','mar','mié','jue','vie','sáb'],ru:['пн','вт','ср','чт','пт','сб'],en:['Mon','Tue','Wed','Thu','Fri','Sat'],ca:['dl.','dt.','dc.','dj.','dv.','ds.']};
+const M={es:['nov','dic'],ru:['ноя','дек'],en:['Nov','Dec'],ca:['nov','des']};
+// Flags drawn as five stroked layers: [path, colour, width]
+const NO=['M0 0','none',0];
+const ST='M0 0L30 20M30 0L0 20', CR='M15 0V20M0 10H30';
+const LANGS=['ru','es','en','ca'];
+const FLAGS={
+ ru:['Русский',['M0 3.33H30','#FFFFFF',6.7],['M0 10H30','#0039A6',6.7],['M0 16.67H30','#D52B1E',6.7],NO,NO],
+ es:['Español',['M0 10H30','#F1BF00',20],['M0 2.5H30M0 17.5H30','#AA151B',5],NO,NO,NO],
+ en:['English',['M0 10H30','#012169',20],[ST,'#FFFFFF',4],[ST,'#C8102E',1.6],[CR,'#FFFFFF',6.6],[CR,'#C8102E',4]],
+ ca:['Català',['M0 10H30','#FCDD09',20],['M0 3.33H30M0 7.78H30M0 12.22H30M0 16.67H30','#DA121A',2.22],NO,NO,NO]
+};
+const KEY='salon-idioma';
+const NUMS=[30,1,2,3,4,5];
+
+class Component extends DCLogic {
+ state = { screen:null, lang:null, menu:false, sel:null, filter:'all', day:null, time:null, name:'', phone:'', booked:false };
+ componentDidMount() {
+  // A language chosen on an earlier visit is kept
+  let v=null; try{v=localStorage.getItem(KEY);}catch(e){}
+  if(v&&FLAGS[v]) this.setState({lang:v});
+ }
+ choose(l, extra) {
+  try{localStorage.setItem(KEY,l);}catch(e){}
+  this.setState({lang:l, menu:false, ...extra});
+ }
+ renderVals() {
+  const st=this.state, start=this.props.start ?? 'home', lang=st.lang ?? 'ru', t=T[lang];
+  const screen=st.screen ?? (start==='lang'&&st.lang?'home':start);
+  const flag=(l)=>{const f=FLAGS[l],o={label:f[0]};for(let i=1;i<=5;i++){o['d'+i]=f[i][0];o['s'+i]=f[i][1];o['w'+i]=f[i][2];}return o;};
+  const demo=['services','date','confirm'].includes(start);
+  const sel=st.sel ?? (demo?['cut-w']:[]);
+  const day=st.day ?? (['date','confirm'].includes(start)?1:null);
+  const time=st.time ?? (['date','confirm'].includes(start)?'12:30':null);
+  const to=(p)=>{this.setState({menu:false,...p});if(this.main)this.main.scrollTop=0;};
+  const go=(s)=>()=>to({screen:s,focus:null});
+  const all=SV.flatMap(g=>g[1]);
+  const find=(id)=>all.find(x=>x[0]===id);
+  const fmt=(a,b,from)=>(from?t.from+' ':'')+(a!==b?a+'–'+b:a)+' €';
+  const price=(id)=>{const x=find(id);return fmt(x[1],x[2],x[3]);};
+  const chosen=sel.map(find);
+  const total=fmt(chosen.reduce((n,x)=>n+x[1],0),chosen.reduce((n,x)=>n+x[2],0),chosen.some(x=>x[3]));
+  const on=(v)=>({on:v,bg:v?'#3A1645':'#FFFFFF',fg:v?'#FFFFFF':'#2A1A2E'});
+  const looks=LK.map((k,i)=>({cat:k[0],back:k[2],tip:k[3],c1:k[4],c2:k[5],lines:k[6],bg:k[7],title:t.k[i],price:LS[i]?price(LS[i]):t.from+' '+LF[i]+' €',pick:()=>to({sel:LS[i]?[LS[i]]:[],focus:LG[i],screen:'services'})}));
+  const ordered=[...SV].sort((a,b)=>(b[0]===st.focus)-(a[0]===st.focus));
+  const groups=ordered.map(g=>({title:t.g[g[0]],note:t.gn[g[0]]||'',items:g[1].map(x=>{const v=sel.includes(x[0]);return {title:t.s[x[0]],price:price(x[0]),on:v,border:v?'#A3195B':'#FFFFFF',bg:v?'#FBEAF2':'#FFFFFF',dot:v?'#A3195B':'#EFE4F3',dotFg:v?'#FFFFFF':'#3A1645',mark:v?'✓':'+',pick:()=>this.setState({sel:v?sel.filter(i=>i!==x[0]):[...sel,x[0]]})};})}));
+  const days=NUMS.map((n,i)=>({...on(day===i),week:W[lang][i],num:n,month:M[lang][i===0?0:1],pick:()=>this.setState({day:i})}));
+  const slots=['10:00','11:00','12:30','16:00','17:00','18:30'].map(h=>({...on(time===h),label:h,pick:()=>this.setState({time:h})}));
+  const when=day!==null&&time?W[lang][day]+' '+NUMS[day]+' '+M[lang][day===0?0:1]+' · '+time:'';
+  const showBar=(screen==='services'&&sel.length>0)||(screen==='date'&&day!==null&&!!time);
+  const col=(a)=>a.includes(screen)?'#A3195B':'#6B5A70';
+  const b=st.booked;
+  return {
+   t,total,when,looks:looks.filter(k=>st.filter==='all'||k.cat===st.filter),popular:looks.slice(0,4),groups,days,slots,showBar,
+   langs:LANGS.map(l=>({...flag(l),on:l===lang,bg:l===lang?'#EFE4F3':'#FFFFFF',pick:()=>this.choose(l),enter:()=>this.choose(l,{screen:'home'})})),
+   cur:flag(lang), menu:st.menu&&screen!=='lang', toggleMenu:()=>this.setState({menu:!st.menu}),
+   isLang:screen==='lang', isApp:screen!=='lang',
+   filters:FK.map((f,i)=>({...on(st.filter===f),label:t.f[i],pick:()=>this.setState({filter:f})})),
+   summary:sel.map(id=>({title:t.s[id],price:price(id)})),
+   isHome:screen==='home',isCatalog:screen==='catalog',isServices:screen==='services',isDate:screen==='date',isConfirm:screen==='confirm',isDone:screen==='done',isMine:screen==='mine',
+   goHome:go('home'),goCatalog:go('catalog'),goServices:go('services'),goMine:go('mine'),
+   next:()=>to({screen:screen==='services'?'date':'confirm',sel,day,time}),
+   barSmall:screen==='date'?when:t.chosen+': '+sel.length,
+   name:st.name,phone:st.phone,onName:(e)=>this.setState({name:e.target.value}),onPhone:(e)=>this.setState({phone:e.target.value}),
+   confirm:()=>to({screen:'done',booked:{sel,day,time},sel,day,time}),
+   mineTitle:b?W[lang][b.day]+' '+NUMS[b.day]+' '+M[lang][b.day===0?0:1]+' · '+b.time:t.none, mineDetail:b?b.sel.map(id=>t.s[id]+' ('+price(id)+')').join(', '):'',
+   mainRef:(el)=>{this.main=el;},
+   cHome:col(['home']),cCatalog:col(['catalog']),cServices:col(['services','date','confirm']),cMine:col(['mine'])
+  };
+ }
+}
+</script>
+</body>
+</html>
