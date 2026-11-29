@@ -9,7 +9,7 @@ const SALON = 'TU SALÓN';
 // El segundo dato de stock() es el encuadre (horizontal y vertical).
 const stock = (id, pos, width = 600) => ({ src: `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`, pos, stock: true });
 const PHOTOS = {
-  portada: stock(3065171, '50% 15%', 1000), // foto grande del inicio y de la pantalla de idiomas
+  portada: stock(3065171, '50% 0%', 1000), // foto grande del inicio y de la pantalla de idiomas
   bob: stock(16317571, '50% 70%'),
   ondas: stock(13543276, '50% 30%'),
   balayage: stock(973401, '68% 50%'),
