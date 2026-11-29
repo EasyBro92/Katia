@@ -58,6 +58,11 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 24px; }
 .look { padding: 0; overflow: hidden; border-radius: 20px; background: #fff; text-align: left; }
 .look svg, .look img { display: block; width: 100%; height: 180px; object-fit: cover; }
 .look span { display: block; padding: 0 12px; }
+.look .pic { position: relative; padding: 0; }
+.look .pic img { position: absolute; inset: 0; opacity: 0; }
+.look .pic.ok img { opacity: 1; }
+.look .pic small { display: none; position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.88); color: #3A1645; font-size: 10px; font-weight: 700; }
+.look .pic.ok small { display: block; }
 .look .name { padding-top: 10px; font-size: 14px; font-weight: 800; }
 .look .price { padding-bottom: 12px; color: var(--frambuesa); font-size: 13px; font-weight: 700; }
 

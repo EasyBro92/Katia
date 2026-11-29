@@ -57,17 +57,23 @@
   const pressed = v => `aria-pressed="${v ? 'true' : 'false'}"`;
   const btn = (action, value, extra = '', key = `${action}:${value}`) => `type="button" data-action="${action}" data-value="${value}" data-key="${key}" ${extra}`;
 
+  // Fotos ya cargadas en esta visita (evita parpadeos al repintar)
+  const loaded = new Set();
+
   function lookCard(look, i) {
     const [, , back, tip, c1, c2, lines, bg] = look;
     const label = LS[i] ? price(LS[i]) : t().from + ' ' + LF[i] + ' €';
-    const photo = PHOTOS[LOOK_IDS[i]];
+    const entry = PHOTOS[LOOK_IDS[i]];
+    const photo = typeof entry === 'string' ? { src: entry } : entry;
+    const img = photo ? `<img src="${photo.src}" alt="" style="object-position:${photo.pos || '50% 50%'}">` : '';
+    const note = photo && photo.stock ? `<small>${t().stockNote}</small>` : '';
     const drawing = `<svg aria-hidden="true" viewBox="0 0 160 180" style="background:${bg}">
         <path d="M20 180C25 140 55 128 80 128C105 128 135 140 140 180Z" fill="#3A1645"/><rect x="70" y="92" width="20" height="44" fill="#E8B89A"/>
         <path d="${back}" fill="${c1}"/><path d="${tip}" fill="${c2}"/>
         <path d="${lines}" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
       </svg>`;
     return `<button class="look" ${btn('look', i)}>
-      ${photo ? `<img src="${photo}" alt="">` : drawing}
+      <span class="pic${photo && loaded.has(photo.src) ? ' ok' : ''}">${drawing}${img}${note}</span>
       <span class="name">${t().k[i]}</span><span class="price">${label}</span>
     </button>`;
   }
@@ -210,6 +216,16 @@
     time: v => { state.time = v; },
     next: () => { state.screen = state.screen === 'services' ? 'date' : 'confirm'; }
   };
+
+  // Si la foto carga, tapa el dibujo; si falla, se queda el dibujo
+  root.addEventListener('load', event => {
+    if (!event.target.matches('.pic img')) return;
+    loaded.add(event.target.getAttribute('src'));
+    event.target.parentElement.classList.add('ok');
+  }, true);
+  root.addEventListener('error', event => {
+    if (event.target.matches('.pic img')) event.target.remove();
+  }, true);
 
   root.addEventListener('click', event => {
     const el = event.target.closest('[data-action]');
