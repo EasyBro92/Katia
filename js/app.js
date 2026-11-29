@@ -60,12 +60,14 @@
   function lookCard(look, i) {
     const [, , back, tip, c1, c2, lines, bg] = look;
     const label = LS[i] ? price(LS[i]) : t().from + ' ' + LF[i] + ' €';
-    return `<button class="look" ${btn('look', i)}>
-      <svg aria-hidden="true" viewBox="0 0 160 180" style="background:${bg}">
+    const photo = PHOTOS[LOOK_IDS[i]];
+    const drawing = `<svg aria-hidden="true" viewBox="0 0 160 180" style="background:${bg}">
         <path d="M20 180C25 140 55 128 80 128C105 128 135 140 140 180Z" fill="#3A1645"/><rect x="70" y="92" width="20" height="44" fill="#E8B89A"/>
         <path d="${back}" fill="${c1}"/><path d="${tip}" fill="${c2}"/>
         <path d="${lines}" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round"/>
-      </svg>
+      </svg>`;
+    return `<button class="look" ${btn('look', i)}>
+      ${photo ? `<img src="${photo}" alt="">` : drawing}
       <span class="name">${t().k[i]}</span><span class="price">${label}</span>
     </button>`;
   }

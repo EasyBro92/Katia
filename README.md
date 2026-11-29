@@ -23,7 +23,7 @@ Descarga el repositorio y abre `index.html` en el navegador. No hace falta insta
 
 - **No guarda ni envía reservas.** Falta un servidor o servicio de agenda.
 - Los horarios son de ejemplo y los días son los 6 siguientes sin contar domingos.
-- Los peinados son dibujos; faltan fotos reales de trabajos del salón.
+- Los peinados son dibujos. Para poner fotos reales, guárdalas en `fotos/` y apúntalas en `PHOTOS` (`js/data.js`). Usa fotos propias (con permiso de la clienta) o de uso libre.
 
 ## Pendiente de decidir
 
